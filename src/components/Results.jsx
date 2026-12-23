@@ -1,14 +1,7 @@
-// Investment Calculator (duo project: Henil Patel & Harshil Thumar)
-// Component written by Henil Patel
-
 import { calculateInvestmentResults, formatter } from '../util/investment.js';
 
 export default function Results({ input }) {
-  const resultsData = calculateInvestmentResults(input);
-  const initialInvestment =
-    resultsData[0].valueEndOfYear -
-    resultsData[0].interest -
-    resultsData[0].annualInvestment;
+  const results = calculateInvestmentResults(input);
 
   return (
     <table id="result">
@@ -22,20 +15,17 @@ export default function Results({ input }) {
         </tr>
       </thead>
       <tbody>
-        {resultsData.map((yearData) => {
-          const totalInterest =
-            yearData.valueEndOfYear -
-            yearData.annualInvestment * yearData.year -
-            initialInvestment;
-          const totalAmountInvested = yearData.valueEndOfYear - totalInterest;
+        {results.map((data) => {
+          const investedCapital = input.initialInvestment + data.annualInvestment * data.year;
+          const totalInterest = data.valueEndOfYear - investedCapital;
 
           return (
-            <tr key={yearData.year}>
-              <td>{yearData.year}</td>
-              <td>{formatter.format(yearData.valueEndOfYear)}</td>
-              <td>{formatter.format(yearData.interest)}</td>
+            <tr key={data.year}>
+              <td>{data.year}</td>
+              <td>{formatter.format(data.valueEndOfYear)}</td>
+              <td>{formatter.format(data.interest)}</td>
               <td>{formatter.format(totalInterest)}</td>
-              <td>{formatter.format(totalAmountInvested)}</td>
+              <td>{formatter.format(investedCapital)}</td>
             </tr>
           );
         })}
