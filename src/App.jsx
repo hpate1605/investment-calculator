@@ -12,17 +12,24 @@ function App() {
   });
 
   function handleChange(name, value) {
-    setUserInput({ ...userInput, [name]: Number(value) });
+    setUserInput({ ...userInput, [name]: value });
   }
+
+  const input = {
+    initialInvestment: Number(userInput.initialInvestment),
+    annualInvestment: Number(userInput.annualInvestment),
+    expectedReturn: Number(userInput.expectedReturn),
+    duration: Number(userInput.duration),
+  };
 
   return (
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange} />
-      {userInput.duration < 1 ? (
+      {input.duration < 1 ? (
         <p className="center">Please enter a duration greater than zero.</p>
       ) : (
-        <Results input={userInput} />
+        <Results input={input} />
       )}
     </>
   );
