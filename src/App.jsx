@@ -22,12 +22,14 @@ function App() {
     duration: Number(userInput.duration),
   };
 
+  const durationIsValid = input.duration >= 1 && input.duration <= 100;
+
   return (
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange} />
-      {input.duration < 1 ? (
-        <p className="center">Please enter a duration greater than zero.</p>
+      {!durationIsValid ? (
+        <p className="center">Please enter a duration between 1 and 100.</p>
       ) : (
         <Results input={input} />
       )}
