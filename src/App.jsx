@@ -26,8 +26,8 @@ function App() {
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange} />
-      {input.duration < 1 ? (
-        <p className="center">Please enter a duration greater than zero.</p>
+      {input.duration < 1 || input.duration > 100 ? (
+        <p className="center">Please enter a duration between 1 and 100.</p>
       ) : (
         <Results input={input} />
       )}
