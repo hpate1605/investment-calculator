@@ -10,7 +10,7 @@ The app is an investment calculator. You type in how much money you start with, 
 - Four input fields: Initial Investment, Annual Investment, Expected Return and Duration
 - The results table updates right away when you change any value
 - The table shows the year, investment value, interest for that year, total interest and invested capital
-- If the duration is less than 1 or more than 100, a message asks you to enter a valid duration instead of showing the table
+- If the duration is less than 1, a message asks you to enter a valid duration instead of showing the table
 
 ## Who did what
 
