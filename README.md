@@ -37,8 +37,7 @@ With an initial investment of 10000, an annual investment of 300, a 5.5% expecte
 
 ## How to run it
 
-1. Download or clone the project
-2. Open a terminal in the project folder
-3. Run `npm install`
-4. Run `npm run dev`
-5. Open http://localhost:5173 in your browser
+```
+npm install
+npm run dev
+```
